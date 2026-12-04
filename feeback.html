@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassConnect Feedback Form</title>
+    <style>
+        /* CSS is included here to provide the "light woody texture" and layout styling while keeping everything in a single file without JavaScript. */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            /* Light woody texture using a base color and a subtle transparent pattern */
+            background-color: #e6d2b5;
+            background-image: url("https://www.transparenttextures.com/patterns/retina-wood.png");
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.92);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            border: 1px solid #d4c0a1;
+        }
+
+        h1 {
+            text-align: center;
+            color: #4a3b2c;
+            margin-bottom: 10px;
+            font-size: 2.2em;
+        }
+
+        p.subtitle {
+            text-align: center;
+            color: #665645;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        fieldset {
+            border: 2px solid #deb887;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+            background-color: #fffaf0;
+        }
+
+        legend {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #5c4731;
+            background-color: #deb887;
+            padding: 5px 15px;
+            border-radius: 20px;
+            border: 1px solid #c49a6c;
+        }
+
+        .question-block {
+            margin-bottom: 25px;
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: block;
+            color: #2c2216;
+        }
+
+        .options-group label {
+            display: block;
+            margin-bottom: 8px;
+            cursor: pointer;
+            padding-left: 10px;
+        }
+
+        .options-group input[type="radio"], 
+        .options-group input[type="checkbox"] {
+            margin-right: 10px;
+            accent-color: #8b5a2b;
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .range-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        input[type="range"] {
+            flex-grow: 1;
+            accent-color: #8b5a2b;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #8b5a2b;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #6e4620;
+        }
+        
+        .section-note {
+            color: #c0392b;
+            font-weight: bold;
+            margin-top: -10px;
+            margin-bottom: 20px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h1>ClassConnect Feedback Form</h1>
+        <p class="subtitle">Please share your thoughts and experiences with us.</p>
+
+        <form action="#" method="POST">
+
+            <!-- SECTION 1 -->
+            <fieldset>
+                <legend>Section 1: General Information</legend>
+                
+                <div class="question-block">
+                    <span class="question-text">1. Which category best describes you?</span>
+                    <div class="options-group">
+                        <label><input type="radio" name="q1" value="Student" required> Student</label>
+                        <label><input type="radio" name="q1" value="Teacher"> Teacher</label>
+                        <label><input type="radio" name="q1" value="School Administrator"> School Administrator</label>
+                        <label><input type="radio" name="q1" value="Other"> Other</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <span class="question-text">2. What is your current class or teaching level?</span>
+                    <div class="options-group">
+                        <label><input type="radio" name="q2" value="Classes 6-8" required> Classes 6–8</label>
+                        <label><input type="radio" name="q2" value="Classes 9-10"> Classes 9–10</label>
+                        <label><input type="radio" name="q2" value="Classes 11-12"> Classes 11–12</label>
+                        <label><input type="radio" name="q2" value="Multiple classes"> Multiple classes</label>
+                        <label><input type="radio" name="q2" value="Not applicable"> Not applicable</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <span class="question-text">3. How frequently do you use digital platforms for educational activities?</span>
+                    <div class="options-group">
+                        <label><input type="radio" name="q3" value="Daily" required> Daily</label>
+                        <label><input type="radio" name="q3" value="3-5 times a week"> 3–5 times a week</label>
+                        <label><input type="radio" name="q3" value="1-2 times a week"> 1–2 times a week</label>
+                        <label><input type="radio" name="q3" value="Occasionally"> Occasionally</label>
+                        <label><input type="radio" name="q3" value="Never"> Never</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <span class="question-text">4. Which digital platforms do you currently use for educational purposes? (Select all that apply)</span>
+                    <div class="options-group">
+                        <label><input type="checkbox" name="q4" value="Google Classroom"> Google Classroom</label>
+                        <label><input type="checkbox" name="q4" value="Microsoft Teams"> Microsoft Teams</label>
+                        <label><input type="checkbox" name="q4" value="WhatsApp"> WhatsApp</label>
+                        <label><input type="checkbox" name="q4" value="School-specific applications"> School-specific applications</label>
+                        <label><input type="checkbox" name="q4" value="Other platforms"> Other platforms</label>
+                        <label><input type="checkbox" name="q4" value="None"> None</label>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- SECTION 2 -->
+            <fieldset>
+                <legend>Section 2: Current Educational Challenges</legend>
+
+                <div class="question-block">
+                    <span class="question-text">5. What are the biggest challenges you face in the current education system? (Select all that apply.)</span>
+                    <div class="options-group">
+                        <label><input type="checkbox" name="q5" value="Managing assignments"> Managing assignments and submissions</label>
+                        <label><input type="checkbox" name="q5" value="Communication"> Communication between teachers and students</label>
+                        <label><input type="checkbox" name="q5" value="Tracking progress"> Tracking academic progress</label>
+                        <label><input type="checkbox" name="q5" value="Organising materials"> Organising study materials</label>
+                        <label><input type="checkbox" name="q5" value="Evaluating assignments"> Evaluating assignments and tests</label>
+                        <label><input type="checkbox" name="q5" value="Managing classroom"> Managing classroom activities</label>
+                        <label><input type="checkbox" name="q5" value="Timely feedback"> Receiving timely feedback</label>
+                        <label><input type="checkbox" name="q5" value="Accessing resources"> Difficulty accessing learning resources</label>
+                        <label><input type="checkbox" name="q5" value="Other"> Other</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <span class="question-text">6. Do you think having all classroom activities on one platform would make educational activities easier?</span>
+                    <div class="options-group">
+                        <label><input type="radio" name="q6" value="Strongly Agree" required> Strongly Agree</label>
+                        <label><input type="radio" name="q6" value="Agree"> Agree</label>
+                        <label><input type="radio" name="q6" value="Neutral"> Neutral</label>
+                        <label><input type="radio" name="q6" value="Disagree"> Disagree</label>
+                        <label><input type="radio" name="q6" value="Strongly Disagree"> Strongly Disagree</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <span class="question-text">7. How satisfied are you with the digital tools currently available for education?</span>
+                    <div class="options-group">
+                        <label><input type="radio" name="q7" value="Very Satisfied" required> Very Satisfied</label>
+                        <label><input type="radio" name="q7" value="Satisfied"> Satisfied</label>
+                        <label><input type="radio" name="q7" value="Neutral"> Neutral</label>
+                        <label><input type="radio" name="q7" value="Dissatisfied"> Dissatisfied</label>
+                        <label><input type="radio" name="q7" value="Very Dissatisfied"> Very Dissatisfied</label>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- SECTION 3 -->
+            <fieldset>
+                <legend>Section 3: ClassConnect Platform</legend>
+
+                <div class="question-block">
+                    <span class="question-text">8. Have you previously used or explored ClassConnect?</span>
+                    <div class="options-group">
+                        <label><input type="radio" name="q8" value="Yes extensively" required> Yes, extensively</label>
+                        <label><input type="radio" name="q8" value="Yes briefly"> Yes, briefly</label>
+                        <label><input type="radio" name="q8" value="Demonstration only"> I have only seen its demonstration</label>
+                        <label><input type="radio" name="q8" value="First introduction"> No, this is my first introduction</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <span class="question-text">9. How useful do you find the idea of having a single platform for classroom management and learning?</span>
+                    <div class="options-group">
+                        <label><input type="radio" name="q9" value="Extremely Useful" required> Extremely Useful</label>
+                        <label><input type="radio" name="q9" value="Very Useful"> Very Useful</label>
+                        <label><input type="radio" name="q9" value="Moderately Useful"> Moderately Useful</label>
+                        <label><input type="radio" name="q9" value="Slightly Useful"> Slightly Useful</label>
+                        <label><input type="radio" name="q9" value="Not Useful"> Not Useful</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <span class="question-text">10. Which ClassConnect features interest you the most? (Select all that apply.)</span>
+                    <div class="options-group">
+                        <label><input type="checkbox" name="q10" value="AI Studio"> AI Studio</label>
+                        <label><input type="checkbox" name="q10" value="Class management"> Class and classroom management</label>
+                        <label><input type="checkbox" name="q10" value="Assignment creation"> Assignment creation and management</label>
+                        <label><input type="checkbox" name="q10" value="Answer sheet uploads"> Answer sheet uploads</label>
+                        <label><input type="checkbox" name="q10" value="Assignment evaluation"> Assignment evaluation and review</label>
+                        <label><input type="checkbox" name="q10" value="Student analytics"> Student performance analytics</label>
+                        <label><input type="checkbox" name="q10" value="Attendance management"> Attendance management</label>
+                        <label><input type="checkbox" name="q10" value="Announcements"> Announcements and communication</label>
+                        <label><input type="checkbox" name="q10" value="AI learning assistance"> AI-powered learning assistance</label>
+                        <label><input type="checkbox" name="q10" value="Quizzes"> Quizzes and tests</label>
+                        <label><input type="checkbox" name="q10" value="Feedback support"> Feedback and revision support</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <span class="question-text">11. How easy do you find the platform's interface to understand and navigate?</span>
+                    <div class="options-group">
+                        <label><input type="radio" name="q11" value="Very Easy" required> Very Easy</label>
+                        <label><input type="radio" name="q11" value="Easy"> Easy</label>
+                        <label><input type="radio" name="q11" value="Neutral"> Neutral</label>
+                        <label><input type="radio" name="q11" value="Difficult"> Difficult</label>
+                        <label><input type="radio" name="q11" value="Very Difficult"> Very Difficult</label>
+                        <label><input type="radio" name="q11" value="Haven't explored"> Haven't explored it yet</label>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- SECTION 4 -->
+            <fieldset>
+                <legend>Section 4: Artificial Intelligence in Education</legend>
+
+                <div class="question-block">
+                    <span class="question-text">12. Do you believe Artificial Intelligence can improve the quality of education?</span>
+                    <div class="options-group">
+                        <label><input type="radio" name="q12" value="Strongly Agree" required> Strongly Agree</label>
+                        <label><input type="radio" name="q12" value="Agree"> Agree</label>
+                        <label><input type="radio" name="q12" value="Neutral"> Neutral</label>
+                        <label><input type="radio" name="q12" value="Disagree"> Disagree</label>
+                        <label><input type="radio" name="q12" value="Strongly Disagree"> Strongly Disagree</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <span class="question-text">13. How comfortable are you with using AI-powered educational tools?</span>
+                    <div class="options-group">
+                        <label><input type="radio" name="q13" value="Very Comfortable" required> Very Comfortable</label>
+                        <label><input type="radio" name="q13" value="Comfortable"> Comfortable</label>
+                        <label><input type="radio" name="q13" value="Neutral"> Neutral</label>
+                        <label><input type="radio" name="q13" value="Uncomfortable"> Uncomfortable</label>
+                        <label><input type="radio" name="q13" value="Very Uncomfortable"> Very Uncomfortable</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <span class="question-text">14. Which AI-powered educational activities would you find most beneficial? (Select all that apply.)</span>
+                    <div class="options-group">
+                        <label><input type="checkbox" name="q14" value="Notes"> Generating study notes</label>
+                        <label><input type="checkbox" name="q14" value="Quizzes"> Creating quizzes and practice questions</label>
+                        <label><input type="checkbox" name="q14" value="Lesson plans"> Preparing lesson plans</label>
+                        <label><input type="checkbox" name="q14" value="Explaining concepts"> Explaining difficult concepts</label>
+                        <label><input type="checkbox" name="q14" value="Recommendations"> Providing learning recommendations</label>
+                        <label><input type="checkbox" name="q14" value="Evaluation"> Supporting assignment evaluation</label>
+                        <label><input type="checkbox" name="q14" value="Feedback"> Generating feedback</label>
+                        <label><input type="checkbox" name="q14" value="Revision"> Preparing revision materials</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <span class="question-text">15. How important is human supervision when AI is used for educational activities?</span>
+                    <div class="options-group">
+                        <label><input type="radio" name="q15" value="Extremely Important" required> Extremely Important</label>
+                        <label><input type="radio" name="q15" value="Very Important"> Very Important</label>
+                        <label><input type="radio" name="q15" value="Moderately Important"> Moderately Important</label>
+                        <label><input type="radio" name="q15" value="Slightly Important"> Slightly Important</label>
+                        <label><input type="radio" name="q15" value="Not Important"> Not Important</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <span class="question-text">16. Would you trust an AI system more if its suggestions could be reviewed, edited and approved by a teacher before publication?</span>
+                    <div class="options-group">
+                        <label><input type="radio" name="q16" value="Definitely Yes" required> Definitely Yes</label>
+                        <label><input type="radio" name="q16" value="Probably Yes"> Probably Yes</label>
+                        <label><input type="radio" name="q16" value="Not Sure"> Not Sure</label>
+                        <label><input type="radio" name="q16" value="Probably Not"> Probably Not</label>
+                        <label><input type="radio" name="q16" value="Definitely Not"> Definitely Not</label>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- SECTION 5 -->
+            <fieldset>
+                <legend>Section 5: Student-Specific Questions</legend>
+                <span class="section-note">This section is only for students. (Leave blank if you are not a student)</span>
+
+                <div class="question-block">
+                    <span class="question-text">17. How useful would it be to access assignments, quizzes, study materials and teacher feedback from one place?</span>
+                    <div class="options-group">
+                        <label><input type="radio" name="q17s" value="Extremely Useful"> Extremely Useful</label>
+                        <label><input type="radio" name="q17s" value="Very Useful"> Very Useful</label>
+                        <label><input type="radio" name="q17s" value="Moderately Useful"> Moderately Useful</label>
+                        <label><input type="radio" name="q17s" value="Slightly Useful"> Slightly Useful</label>
+                        <label><input type="radio" name="q17s" value="Not Useful"> Not Useful</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <span class="question-text">18. Would uploading handwritten answer sheets digitally make assignment submission more convenient?</span>
+                    <div class="options-group">
+                        <label><input type="radio" name="q18s" value="Definitely Yes"> Definitely Yes</label>
+                        <label><input type="radio" name="q18s" value="Probably Yes"> Probably Yes</label>
+                        <label><input type="radio" name="q18s" value="Not Sure"> Not Sure</label>
+                        <label><input type="radio" name="q18s" value="Probably Not"> Probably Not</label>
+                        <label><input type="radio" name="q18s" value="Definitely Not"> Definitely Not</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <span class="question-text">19. How important is receiving timely feedback on your assignments?</span>
+                    <div class="options-group">
+                        <label><input type="radio" name="q19s" value="Extremely Important"> Extremely Important</label>
+                        <label><input type="radio" name="q19s" value="Very Important"> Very Important</label>
+                        <label><input type="radio" name="q19s" value="Moderately Important"> Moderately Important</label>
+                        <label><input type="radio" name="q19s" value="Slightly Important"> Slightly Important</label>
+                        <label><input type="radio" name="q19s" value="Not Important"> Not Important</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <span class="question-text">20. Would AI-powered explanations and revision assistance help you understand difficult topics?</span>
+                    <div class="options-group">
+                        <label><input type="radio" name="q20s" value="Definitely Yes"> Definitely Yes</label>
+                        <label><input type="radio" name="q20s" value="Probably Yes"> Probably Yes</label>
+                        <label><input type="radio" name="q20s" value="Not Sure"> Not Sure</label>
+                        <label><input type="radio" name="q20s" value="Probably Not"> Probably Not</label>
+                        <label><input type="radio" name="q20s" value="Definitely Not"> Definitely Not</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <span class="question-text">21. Which feature would improve your learning experience the most?</span>
+                    <div class="options-group">
+                        <label><input type="radio" name="q21s" value="Personalised learning assistance"> Personalised learning assistance</label>
+                        <label><input type="radio" name="q21s" value="Online assignments"> Online assignments and quizzes</label>
+                        <label><input type="radio" name="q21s" value="Performance tracking"> Performance tracking</label>
+                        <label><input type="radio" name="q21s" value="Teacher feedback"> Teacher feedback</label>
+                        <label><input type="radio" name="q21s" value="Study materials"> Study materials and revision notes</label>
+                        <label><input type="radio" name="q21s" value="Easy communication"> Easy communication with teachers</label>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- SECTION 6 -->
+            <fieldset>
+                <legend>Section 6: Teacher-Specific Questions</legend>
+                <span class="section-note">This section is only for teachers. (Leave blank if you are not a teacher)</span>
+
+                <div class="question-block">
+                    <span class="question-text">17. How much time do you spend managing assignments, evaluating work and organising classroom activities?</span>
+                    <div class="options-group">
+                        <label><input type="radio" name="q17t" value="Less than 1 hour daily"> Less than 1 hour daily</label>
+                        <label><input type="radio" name="q17t" value="1-2 hours daily"> 1–2 hours daily</label>
+                        <label><input type="radio" name="q17t" value="2-3 hours daily"> 2–3 hours daily</label>
+                        <label><input type="radio" name="q17t" value="More than 3 hours daily"> More than 3 hours daily</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <span class="question-text">18. Would an integrated platform for managing classes, assignments and student performance improve your workflow?</span>
+                    <div class="options-group">
+                        <label><input type="radio" name="q18t" value="Definitely Yes"> Definitely Yes</label>
+                        <label><input type="radio" name="q18t" value="Probably Yes"> Probably Yes</label>
+                        <label><input type="radio" name="q18t" value="Not Sure"> Not Sure</label>
+                        <label><input type="radio" name="q18t" value="Probably Not"> Probably Not</label>
+                        <label><input type="radio" name="q18t" value="Definitely Not"> Definitely Not</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <span class="question-text">19. How useful would AI-generated lesson plans, quizzes, notes and question papers be in your teaching process?</span>
+                    <div class="options-group">
+                        <label><input type="radio" name="q19t" value="Extremely Useful"> Extremely Useful</label>
+                        <label><input type="radio" name="q19t" value="Very Useful"> Very Useful</label>
+                        <label><input type="radio" name="q19t" value="Moderately Useful"> Moderately Useful</label>
+                        <label><input type="radio" name="q19t" value="Slightly Useful"> Slightly Useful</label>
+                        <label><input type="radio" name="q19t" value="Not Useful"> Not Useful</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <span class="question-text">20. Would digital answer-sheet submissions and organised evaluation simplify the assessment process?</span>
+                    <div class="options-group">
+                        <label><input type="radio" name="q20t" value="Definitely Yes"> Definitely Yes</label>
+                        <label><input type="radio" name="q20t" value="Probably Yes"> Probably Yes</label>
+                        <label><input type="radio" name="q20t" value="Not Sure"> Not Sure</label>
+                        <label><input type="radio" name="q20t" value="Probably Not"> Probably Not</label>
+                        <label><input type="radio" name="q20t" value="Definitely Not"> Definitely Not</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <span class="question-text">21. How important is it to retain complete control over AI-generated educational content, marks and feedback?</span>
+                    <div class="options-group">
+                        <label><input type="radio" name="q21t" value="Extremely Important"> Extremely Important</label>
+                        <label><input type="radio" name="q21t" value="Very Important"> Very Important</label>
+                        <label><input type="radio" name="q21t" value="Moderately Important"> Moderately Important</label>
+                        <label><input type="radio" name="q21t" value="Slightly Important"> Slightly Important</label>
+                        <label><input type="radio" name="q21t" value="Not Important"> Not Important</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <span class="question-text">22. Which feature would contribute most to improving your teaching efficiency?</span>
+                    <div class="options-group">
+                        <label><input type="radio" name="q22t" value="AI Studio"> AI Studio</label>
+                        <label><input type="radio" name="q22t" value="Assignment management"> Assignment management</label>
+                        <label><input type="radio" name="q22t" value="Answer-sheet evaluation"> Answer-sheet evaluation</label>
+                        <label><input type="radio" name="q22t" value="Student analytics"> Student performance analytics</label>
+                        <label><input type="radio" name="q22t" value="Attendance management"> Attendance management</label>
+                        <label><input type="radio" name="q22t" value="Classroom communication"> Classroom communication</label>
+                        <label><input type="radio" name="q22t" value="Learning progress"> Learning progress tracking</label>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- SECTION 7 -->
+            <fieldset>
+                <legend>Section 7: Overall Feedback</legend>
+
+                <div class="question-block">
+                    <span class="question-text">23. Would you be interested in using ClassConnect regularly if it met your educational requirements?</span>
+                    <div class="options-group">
+                        <label><input type="radio" name="q23" value="Definitely Yes" required> Definitely Yes</label>
+                        <label><input type="radio" name="q23" value="Probably Yes"> Probably Yes</label>
+                        <label><input type="radio" name="q23" value="Not Sure"> Not Sure</label>
+                        <label><input type="radio" name="q23" value="Probably Not"> Probably Not</label>
+                        <label><input type="radio" name="q23" value="Definitely Not"> Definitely Not</label>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <label for="q24" class="question-text">24. How likely are you to recommend ClassConnect to other students or teachers? (0-10)</label>
+                    <div class="range-container">
+                        <span>0</span>
+                        <input type="range" id="q24" name="q24" min="0" max="10" value="5" required>
+                        <span>10</span>
+                    </div>
+                </div>
+
+                <div class="question-block">
+                    <label for="q25" class="question-text">25. What additional features would you like to see in ClassConnect?</label>
+                    <textarea id="q25" name="q25" placeholder="Your answer..."></textarea>
+                </div>
+
+                <div class="question-block">
+                    <label for="q26" class="question-text">26. What improvements would make ClassConnect more useful and effective?</label>
+                    <textarea id="q26" name="q26" placeholder="Your answer..."></textarea>
+                </div>
+
+                <div class="question-block">
+                    <label for="q27" class="question-text">27. Do you have any additional suggestions or feedback regarding ClassConnect?</label>
+                    <textarea id="q27" name="q27" placeholder="Your answer..."></textarea>
+                </div>
+            </fieldset>
+
+            <button type="submit" class="submit-btn">Submit Feedback</button>
+        </form>
+    </div>
+
+</body>
+</html>
